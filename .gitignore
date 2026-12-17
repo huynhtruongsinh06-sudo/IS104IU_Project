@@ -1,0 +1,19 @@
+# Python virtual environment (1.8 GB, OS/machine-specific; recreate via requirements.txt)
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large raw dataset exceeding GitHub's 100 MB single-file git limit
+# (Backed up separately in GitHub Release `data-raw-v1` on this repo)
+data/raw/LD2011_2014.txt
+
+# OS / Editor / Environment
+.DS_Store
+Thumbs.db
+.env
+.ipynb_checkpoints/

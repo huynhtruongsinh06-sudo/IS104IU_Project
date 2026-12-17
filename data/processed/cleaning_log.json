@@ -1,0 +1,468 @@
+{
+  "metadata": {
+    "seed": 42,
+    "generated_at_utc": "2026-12-17T06:10:54Z",
+    "python_version": "3.14.10",
+    "pandas_version": "3.1.2",
+    "raw_files": {
+      "uci321": {
+        "path": "data/raw/LD2011_2014.txt",
+        "bytes": 710998915
+      },
+      "pgcb1175": {
+        "path": "data/raw/PGCB_date_power_demand.xlsx",
+        "bytes": 7121844
+      }
+    }
+  },
+  "uci321": {
+    "raw_rows": 140256,
+    "raw_cols": 370,
+    "raw_start": "2011-01-01 00:15:00",
+    "raw_end": "2015-01-01 00:00:00",
+    "decimal_separator": ",",
+    "unit_conversion": "kW (15-min mean power) / 4.0 -> kWh / 1000.0 -> MWh",
+    "interval_labeling": "interval-ending 15-min slots resampled via resample('h', closed='right', label='left')",
+    "raw_summary_stats": {
+      "mean": 203.04296255491315,
+      "std": 79.66984287422068,
+      "min": 28.008016349235987,
+      "p25": 126.67741826740405,
+      "median": 210.03946669846195,
+      "p75": 249.30054894871878,
+      "max": 445.66966141747815,
+      "skewness": 0.4357393351489117,
+      "kurtosis": -0.6951091625050771,
+      "iqr": 122.62313068131473,
+      "cv": 0.3923792377323784,
+      "zero_count": 0
+    },
+    "client_filtering": {
+      "window_start": "2012-01-01 00:00:00",
+      "window_end": "2014-12-31 23:00:00",
+      "selection_rule": "first_nonzero <= 2012-01-01 00:15:00 AND zero_fraction <= 0.05 AND max_consecutive_zero_slots <= 96",
+      "max_zero_fraction_threshold": 0.05,
+      "max_consecutive_zero_slots_threshold": 96,
+      "raw_clients": 370,
+      "active_at_start_clients": 320,
+      "excluded_zero_streak_clients": 9,
+      "selected_clients": 311,
+      "excluded_clients": 59,
+      "excluded_streak_client_ids": [
+        "MT_001",
+        "MT_066",
+        "MT_130",
+        "MT_131",
+        "MT_132",
+        "MT_223",
+        "MT_288",
+        "MT_347",
+        "MT_348"
+      ],
+      "rationale": "2011 contains only 158-160 active meters before the 2012-01-01 bulk onboarding of 160 meters (320 active at window start). Excluding 50 late entrants after 2012-01-01 and 9 clients with >5% zero readings or >24h (96-slot) zero streaks (MT_001, MT_066, MT_130, MT_131, MT_132, MT_223, MT_288, MT_347, MT_348) yields 311 continuously active clients over 3 full years (2012-2014, 26,304 hours) with zero structural onboarding steps."
+    },
+    "dst_handling": {
+      "applied_at_15min_pre_resample": true,
+      "target_15min_slots": [
+        "01:00:00",
+        "01:15:00",
+        "01:30:00",
+        "01:45:00"
+      ],
+      "march_rule": "On last Sunday of March, if mean(01:00..01:45) / mean(00:45, 02:00) < 0.25, linearly interpolate the 4 slots across 5 equal 15-min steps between 00:45 and 02:00.",
+      "october_rule": "On last Sunday of October, if mean(01:00..01:45) / mean(00:45, 02:00) > 1.60, divide the doubled 01:00..01:45 aggregate values by 2.0.",
+      "march_dates": [
+        "2012-03-25",
+        "2013-03-31",
+        "2014-03-30"
+      ],
+      "october_dates": [
+        "2012-10-28",
+        "2013-10-27",
+        "2014-10-26"
+      ],
+      "dst_15min_slots_adjusted": 24,
+      "dst_hours_adjusted": 12
+    },
+    "output": {
+      "rows": 26304,
+      "start": "2012-01-01 00:00:00",
+      "end": "2014-12-31 23:00:00",
+      "nan_count": 0,
+      "is_monotonic_increasing": true,
+      "is_strict_hourly": true,
+      "parquet_path": "data/processed/uci321_hourly.parquet"
+    },
+    "summary_stats": {
+      "mean": 203.0429463504814,
+      "std": 79.658147476636,
+      "min": 75.23208943888878,
+      "p25": 126.67047786680536,
+      "median": 210.03946669846195,
+      "p75": 249.30054894871878,
+      "max": 445.66966141747815,
+      "skewness": 0.43687628550720525,
+      "kurtosis": -0.696086407253328,
+      "iqr": 122.63007108191343,
+      "cv": 0.39232166843725047,
+      "zero_count": 0
+    }
+  },
+  "pgcb1175": {
+    "raw_rows": 92650,
+    "raw_cols": 15,
+    "raw_start": "2015-04-19 00:00:00",
+    "raw_end": "2025-06-17 12:00:00",
+    "raw_was_monotonic": false,
+    "raw_summary_stats": {
+      "demand_mw": {
+        "mean": 8819.646044252564,
+        "std": 2772.1501078493125,
+        "min": 6.0,
+        "p25": 6812.25,
+        "median": 8422.0,
+        "p75": 10633.0,
+        "max": 156050.0,
+        "skewness": 4.713822183595855,
+        "kurtosis": 183.57863430808948,
+        "iqr": 3820.75,
+        "cv": 0.31431534711711245,
+        "zero_count": 0
+      },
+      "generation_mw": {
+        "mean": 9429.376471127902,
+        "std": 211975.93835795968,
+        "min": 73.0,
+        "p25": 6814.775,
+        "median": 8412.0,
+        "p75": 10556.0,
+        "max": 64526500.0,
+        "skewness": 304.3216562527242,
+        "kurtosis": 92624.44470860866,
+        "iqr": 3741.2250000000004,
+        "cv": 22.480377043701175,
+        "zero_count": 0
+      },
+      "load_shedding": {
+        "mean": 81.47040474905559,
+        "std": 442.75718158894716,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "max": 65359.0,
+        "skewness": 75.38822995250071,
+        "kurtosis": 9935.352416646634,
+        "iqr": 0.0,
+        "cv": 5.434576923395973,
+        "zero_count": 77842
+      }
+    },
+    "dedup_and_alignment": {
+      "non_hourly_dropped": 4181,
+      "exact_duplicates_dropped": 155,
+      "misstamped_peak_rows_dropped": 9,
+      "duplicate_timestamps_found": 373,
+      "duplicate_rows_removed": 423,
+      "duplicate_rule": "Drop :30 rows and sort chronologically; drop exact full-row duplicates; drop mis-stamped 00:00 Evening_Peak/Day_Peak rows and invalid typo candidates; resolve remaining ties by minimum |demand - (gen + ls)| + 0.5 * |demand - local_168h_median|."
+    },
+    "missing_handling": {
+      "missing_hours_before": 1055,
+      "missing_intervals_count": 232,
+      "max_gap_hours": 517,
+      "max_gap_range": "2017-01-18 11:00:00 .. 2017-02-08 23:00:00",
+      "short_gap_rule": "Linear interpolation along hourly grid for gaps <= 6 hours.",
+      "multiday_gap_rule": "Seasonal (day_of_week, hour) donor profile from +/-14d (fallback +/-28d) scaled by linearly blended pre/post adjacent-week mean level for demand_mw & generation_mw; donor (day_of_week, hour) median for load_shedding.",
+      "imputed_hours_count": 1055
+    },
+    "outlier_handling": {
+      "demand_mw_rule": "Physical bounds (demand_mw <= 0 or > 20,000 or < 1,000 MW) OR local 168h rolling MAD anomaly (|z_mad| > 4.0 and ratio not in [0.65, 1.75] and |demand - (gen_clean+ls_clean)| > 0.25*roll_med and |demand - same_hour_neighbor_median| > 0.25*roll_med). Preserves coherent multi-hour storms/cyclones where gen+ls matches demand.",
+      "generation_mw_rule": "Independent physical bounds (<= 0, > 20,000, < 1,000 MW) OR isolated local 168h rolling MAD drop (ratio < 0.35 and z_mad < -6.0 and not part of multi-hour blackout/cyclone).",
+      "load_shedding_rule": "Independent physical bounds (< 0 or > 15,000 MW) OR impossible deficit spike (ls > 3,500 MW and (gen_clean + ls) / gen_roll_med > 1.35, or isolated 1h spike > 3,500 MW with neighbors < 500 MW and excess > 1.25x). Preserves real 2022-10-04 national blackout.",
+      "rolling_mad_window_hours": 168,
+      "outliers_flagged_counts": {
+        "demand_mw": 57,
+        "generation_mw": 11,
+        "load_shedding": 13
+      },
+      "outliers_corrected_counts": {
+        "demand_mw": 57,
+        "generation_mw": 11,
+        "load_shedding": 13
+      },
+      "blackouts_preserved_count": 7,
+      "sample_corrections": [
+        {
+          "timestamp": "2017-05-17 12:00:00",
+          "raw": {
+            "demand_mw": 74223.0,
+            "generation_mw": 7423.0,
+            "load_shedding": 60120.0
+          },
+          "cleaned": {
+            "demand_mw": 7379.0,
+            "generation_mw": 7423.0,
+            "load_shedding": 0.0
+          },
+          "flagged": {
+            "demand_mw": true,
+            "generation_mw": false,
+            "load_shedding": true
+          }
+        },
+        {
+          "timestamp": "2022-10-07 01:00:00",
+          "raw": {
+            "demand_mw": 11672.0,
+            "generation_mw": 9833.0,
+            "load_shedding": 11672.0
+          },
+          "cleaned": {
+            "demand_mw": 11672.0,
+            "generation_mw": 9833.0,
+            "load_shedding": 1657.0
+          },
+          "flagged": {
+            "demand_mw": false,
+            "generation_mw": false,
+            "load_shedding": true
+          }
+        },
+        {
+          "timestamp": "2023-01-15 04:00:00",
+          "raw": {
+            "demand_mw": 6452.0,
+            "generation_mw": 64526500.0,
+            "load_shedding": 0.0
+          },
+          "cleaned": {
+            "demand_mw": 6452.0,
+            "generation_mw": 6564.0,
+            "load_shedding": 0.0
+          },
+          "flagged": {
+            "demand_mw": false,
+            "generation_mw": true,
+            "load_shedding": false
+          }
+        },
+        {
+          "timestamp": "2023-04-16 02:00:00",
+          "raw": {
+            "demand_mw": 1400.0,
+            "generation_mw": 12187.0,
+            "load_shedding": 1671.0
+          },
+          "cleaned": {
+            "demand_mw": 13800.0,
+            "generation_mw": 12187.0,
+            "load_shedding": 1671.0
+          },
+          "flagged": {
+            "demand_mw": true,
+            "generation_mw": false,
+            "load_shedding": false
+          }
+        },
+        {
+          "timestamp": "2023-05-13 22:00:00",
+          "raw": {
+            "demand_mw": 1375.0,
+            "generation_mw": 11291.0,
+            "load_shedding": 2348.0
+          },
+          "cleaned": {
+            "demand_mw": 13900.0,
+            "generation_mw": 11291.0,
+            "load_shedding": 2348.0
+          },
+          "flagged": {
+            "demand_mw": true,
+            "generation_mw": false,
+            "load_shedding": false
+          }
+        },
+        {
+          "timestamp": "2023-10-11 03:00:00",
+          "raw": {
+            "demand_mw": 117000.0,
+            "generation_mw": 11468.0,
+            "load_shedding": 222.0
+          },
+          "cleaned": {
+            "demand_mw": 11720.0,
+            "generation_mw": 11468.0,
+            "load_shedding": 222.0
+          },
+          "flagged": {
+            "demand_mw": true,
+            "generation_mw": false,
+            "load_shedding": false
+          }
+        },
+        {
+          "timestamp": "2024-07-25 10:00:00",
+          "raw": {
+            "demand_mw": 436.0,
+            "generation_mw": 13043.0,
+            "load_shedding": 13500.0
+          },
+          "cleaned": {
+            "demand_mw": 13440.0,
+            "generation_mw": 13043.0,
+            "load_shedding": 347.0
+          },
+          "flagged": {
+            "demand_mw": true,
+            "generation_mw": false,
+            "load_shedding": true
+          }
+        }
+      ]
+    },
+    "loadshedding_metadata": {
+      "hours_with_loadshedding": 14153,
+      "pct_hours_with_loadshedding": 15.884221276977811,
+      "mean_loadshedding_mw": 78.80704481431185,
+      "max_loadshedding_mw": 7852.0,
+      "yearly_summary": {
+        "2015": {
+          "hours": 6168,
+          "hours_with_loadshedding": 22,
+          "pct_hours_with_loadshedding": 0.35667963683527887,
+          "mean_loadshedding_mw": 1.2123865110246432,
+          "max_loadshedding_mw": 1810.0,
+          "mean_demand_mw": 5877.937305268954
+        },
+        "2016": {
+          "hours": 8784,
+          "hours_with_loadshedding": 35,
+          "pct_hours_with_loadshedding": 0.39845173041894355,
+          "mean_loadshedding_mw": 0.8320810564663024,
+          "max_loadshedding_mw": 387.0,
+          "mean_demand_mw": 6436.481003367392
+        },
+        "2017": {
+          "hours": 8760,
+          "hours_with_loadshedding": 4,
+          "pct_hours_with_loadshedding": 0.045662100456621,
+          "mean_loadshedding_mw": 0.023059360730593607,
+          "max_loadshedding_mw": 90.0,
+          "mean_demand_mw": 6841.685530421573
+        },
+        "2018": {
+          "hours": 8760,
+          "hours_with_loadshedding": 11,
+          "pct_hours_with_loadshedding": 0.12557077625570776,
+          "mean_loadshedding_mw": 0.37751141552511414,
+          "max_loadshedding_mw": 1800.0,
+          "mean_demand_mw": 7602.58443980046
+        },
+        "2019": {
+          "hours": 8760,
+          "hours_with_loadshedding": 12,
+          "pct_hours_with_loadshedding": 0.136986301369863,
+          "mean_loadshedding_mw": 0.2908675799086758,
+          "max_loadshedding_mw": 900.0,
+          "mean_demand_mw": 8326.66019970558
+        },
+        "2020": {
+          "hours": 8784,
+          "hours_with_loadshedding": 4,
+          "pct_hours_with_loadshedding": 0.04553734061930783,
+          "mean_loadshedding_mw": 0.4918032786885246,
+          "max_loadshedding_mw": 2430.0,
+          "mean_demand_mw": 8374.157502276867
+        },
+        "2021": {
+          "hours": 8760,
+          "hours_with_loadshedding": 3,
+          "pct_hours_with_loadshedding": 0.03424657534246575,
+          "mean_loadshedding_mw": 0.06883561643835616,
+          "max_loadshedding_mw": 270.0,
+          "mean_demand_mw": 9387.663242009132
+        },
+        "2022": {
+          "hours": 8760,
+          "hours_with_loadshedding": 2281,
+          "pct_hours_with_loadshedding": 26.038812785388128,
+          "mean_loadshedding_mw": 213.96050228310503,
+          "max_loadshedding_mw": 7852.0,
+          "mean_demand_mw": 10238.477625570777
+        },
+        "2023": {
+          "hours": 8760,
+          "hours_with_loadshedding": 4988,
+          "pct_hours_with_loadshedding": 56.94063926940639,
+          "mean_loadshedding_mw": 313.8541095890411,
+          "max_loadshedding_mw": 3419.0,
+          "mean_demand_mw": 10859.163470319634
+        },
+        "2024": {
+          "hours": 8784,
+          "hours_with_loadshedding": 5025,
+          "pct_hours_with_loadshedding": 57.20628415300546,
+          "mean_loadshedding_mw": 251.16803278688525,
+          "max_loadshedding_mw": 3196.0,
+          "mean_demand_mw": 11398.792748178506
+        },
+        "2025": {
+          "hours": 4021,
+          "hours_with_loadshedding": 1768,
+          "pct_hours_with_loadshedding": 43.969161900024865,
+          "mean_loadshedding_mw": 41.309002735637904,
+          "max_loadshedding_mw": 2223.0,
+          "mean_demand_mw": 11579.761004725193
+        }
+      }
+    },
+    "output": {
+      "rows": 89101,
+      "start": "2015-04-19 00:00:00",
+      "end": "2025-06-17 12:00:00",
+      "nan_count": 0,
+      "is_monotonic_increasing": true,
+      "is_strict_hourly": true,
+      "parquet_path": "data/processed/pgcb1175_hourly.parquet"
+    },
+    "summary_stats": {
+      "demand_mw": {
+        "mean": 8749.2350784059,
+        "std": 2609.4895380156267,
+        "min": 1759.0,
+        "p25": 6741.0,
+        "median": 8352.0,
+        "p75": 10564.0,
+        "max": 17200.0,
+        "skewness": 0.46468740162815525,
+        "kurtosis": -0.46101255396011936,
+        "iqr": 3823.0,
+        "cv": 0.2982534489736299,
+        "zero_count": 0
+      },
+      "generation_mw": {
+        "mean": 8666.088564249972,
+        "std": 2483.811000754382,
+        "min": 1759.0,
+        "p25": 6740.0,
+        "median": 8341.5,
+        "p75": 10491.0,
+        "max": 16603.0,
+        "skewness": 0.3602141537067319,
+        "kurtosis": -0.5934560372375747,
+        "iqr": 3751.0,
+        "cv": 0.28661269525917304,
+        "zero_count": 0
+      },
+      "load_shedding": {
+        "mean": 78.80704481431185,
+        "std": 283.9834580050675,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 566.0,
+        "max": 7852.0,
+        "zero_count": 74948
+      }
+    }
+  }
+}

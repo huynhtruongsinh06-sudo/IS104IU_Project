@@ -1,0 +1,1176 @@
+{
+  "metadata": {
+    "seed": 42,
+    "generated_at_utc": "2026-12-17T06:37:52Z",
+    "figures_generated": [
+      "outputs/figures/eda_timeseries_overview.png",
+      "outputs/figures/eda_seasonal_profiles.png",
+      "outputs/figures/eda_uci321_decomposition.png",
+      "outputs/figures/eda_pgcb1175_decomposition.png",
+      "outputs/figures/eda_uci321_acf_pacf.png",
+      "outputs/figures/eda_pgcb1175_acf_pacf.png",
+      "outputs/figures/eda_stationarity_differencing.png"
+    ],
+    "dpi": 300,
+    "adf_config": "adfuller(..., regression='c', autolag='AIC')",
+    "pacf_config": "pacf(..., method='ywm')"
+  },
+  "uci321": {
+    "overview": {
+      "n_hours": 26304,
+      "start": "2012-01-01 00:00:00",
+      "end": "2014-12-31 23:00:00",
+      "duration_days": 1096.0,
+      "complete_years": 3,
+      "complete_months": 36,
+      "unit": "MWh",
+      "mean": 203.0429463504814,
+      "std": 79.658147476636,
+      "min": 75.23208943888878,
+      "median": 210.03946669846195,
+      "max": 445.66966141747815,
+      "iqr": 122.63007108191343,
+      "cv": 0.39232166843725047
+    },
+    "decomposition_lecture04": {
+      "period": 24,
+      "full_series": {
+        "additive": {
+          "resid_var": 501.82708961082596,
+          "resid_std": 22.401497485900936,
+          "seasonal_amp": 173.3171377036774,
+          "resid_var_ratio": 0.07908492318529925
+        },
+        "multiplicative": {
+          "resid_var": 0.005022542883040675,
+          "resid_std": 0.07086990110787988,
+          "seasonal_amp_ratio": 0.8412901842616245,
+          "log_resid_var": 0.0052058773023641765,
+          "reconstructed_orig_resid_var": 169.34572587278097,
+          "reconstructed_orig_resid_var_ratio": 0.02668786520232268
+        },
+        "amplitude_vs_level_corr": 0.9765136838502142
+      },
+      "train_only": {
+        "additive": {
+          "resid_var": 487.0830887375107,
+          "resid_std": 22.06995896546957,
+          "seasonal_amp": 170.26513324623767,
+          "resid_var_ratio": 0.07958907411407783
+        },
+        "multiplicative": {
+          "resid_var": 0.004719085030099437,
+          "resid_std": 0.0686955968756327,
+          "seasonal_amp_ratio": 0.8349861810043198,
+          "log_resid_var": 0.004936582341008238,
+          "reconstructed_orig_resid_var": 165.20882869100774,
+          "reconstructed_orig_resid_var_ratio": 0.026995019977124488
+        },
+        "amplitude_vs_level_corr": 0.977232720352008,
+        "train_start": "2012-01-01 00:00:00",
+        "train_end": "2014-06-30 23:00:00",
+        "n_obs": 21888
+      },
+      "recommended_hw_seasonal": "multiplicative",
+      "rationale": "Derived strictly from train_only (2012-01-01 00:00:00..2014-06-30 23:00:00): rolling 24h seasonal amplitude correlates strongly with trend level (r = +0.9772), and multiplicative decomposition achieves 2.95x lower original-unit residual variance (165.21 vs. 487.08) on UCI #321."
+    },
+    "acf_pacf": {
+      "full_series": {
+        "n_obs": 26304,
+        "max_lag": 168,
+        "ci_95_bound": 0.012084958779841256,
+        "ci_95_bound_d1_d1": 0.012090705805008855,
+        "raw_acf_key_lags": {
+          "1": 0.9568272275744435,
+          "2": 0.850780763295774,
+          "3": 0.7042812280383354,
+          "12": -0.5557669035243972,
+          "24": 0.9872910798652079,
+          "48": 0.9787996679497185,
+          "72": 0.9735693478871683,
+          "168": 0.964020197392203
+        },
+        "raw_pacf_key_lags": {
+          "1": 0.9568272275744432,
+          "2": -0.7662915567557729,
+          "3": -0.010326937255643811,
+          "24": 0.11402288688354728,
+          "25": -0.7193630968849838,
+          "48": 0.12114877247058074,
+          "168": 0.04503257614120847
+        },
+        "diff_seasonal24_acf_key_lags": {
+          "1": 0.8717580766846201,
+          "2": 0.784481390915167,
+          "3": 0.7002109357402797,
+          "12": 0.224539493414266,
+          "24": -0.14728650281594152,
+          "48": -0.13619110093919695,
+          "72": -0.030474275937057677,
+          "168": 0.24116405502205737
+        },
+        "diff_seasonal24_pacf_key_lags": {
+          "1": 0.8717580766846205,
+          "2": 0.10214741576992852,
+          "3": -0.012034180224866091,
+          "24": -0.19472894944909147,
+          "25": 0.30780788179891555,
+          "48": -0.10986807742577945,
+          "168": -0.05357564372105491
+        },
+        "diff_seasonal_then_regular_acf_key_lags": {
+          "1": -0.16066411493053534,
+          "2": -0.01237847362457515,
+          "3": -0.014853971244035851,
+          "12": -0.023103289407056547,
+          "24": -0.3797182588017208,
+          "48": -0.07278600428813374,
+          "72": 0.0041483268393492645,
+          "168": 0.13418879972774958
+        },
+        "diff_seasonal_then_regular_pacf_key_lags": {
+          "1": -0.16066411493053534,
+          "2": -0.03920338682166766,
+          "3": -0.023871219545939484,
+          "24": -0.3491586285291083,
+          "25": -0.026038637969668477,
+          "48": -0.25059969321896536,
+          "168": 0.0022594346085523117
+        },
+        "significant_acf_lags_up_to_48": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          33,
+          41,
+          44,
+          48
+        ],
+        "significant_pacf_lags_up_to_48": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          47,
+          48
+        ]
+      },
+      "train_only": {
+        "n_obs": 21888,
+        "max_lag": 168,
+        "ci_95_bound": 0.01324808272567894,
+        "ci_95_bound_d1_d1": 0.013255655049722639,
+        "raw_acf_key_lags": {
+          "1": 0.9574088709897404,
+          "2": 0.8521941041863828,
+          "3": 0.7063609550806289,
+          "12": -0.539501846950558,
+          "24": 0.986987521141325,
+          "48": 0.9778056265357221,
+          "72": 0.9716250354233944,
+          "168": 0.9605384487163833
+        },
+        "raw_pacf_key_lags": {
+          "1": 0.9574088709897403,
+          "2": -0.7729278132246992,
+          "3": -0.004758356393908838,
+          "24": 0.0789514590045729,
+          "25": -0.7084541550966711,
+          "48": 0.10657090489643689,
+          "168": 0.04946686836445583
+        },
+        "diff_seasonal24_acf_key_lags": {
+          "1": 0.8688253366701154,
+          "2": 0.779293009183651,
+          "3": 0.6938002153808402,
+          "12": 0.22430221113957952,
+          "24": -0.13216500606485335,
+          "48": -0.1301123234026811,
+          "72": -0.03186856638720209,
+          "168": 0.2663283960253905
+        },
+        "diff_seasonal24_pacf_key_lags": {
+          "1": 0.8688253366701153,
+          "2": 0.09967892192801152,
+          "3": -0.00981970593568385,
+          "24": -0.18863518720614664,
+          "25": 0.306004849428227,
+          "48": -0.10744550910652566,
+          "168": -0.05516308928890042
+        },
+        "diff_seasonal_then_regular_acf_key_lags": {
+          "1": -0.15891469003081216,
+          "2": -0.015071187799915947,
+          "3": -0.007978748814123858,
+          "12": -0.025167650911152598,
+          "24": -0.3755285835394367,
+          "48": -0.07071690197275207,
+          "72": 0.0032078131572071717,
+          "168": 0.1362267456699519
+        },
+        "diff_seasonal_then_regular_pacf_key_lags": {
+          "1": -0.15891469003081218,
+          "2": -0.041369814792428475,
+          "3": -0.017518777952422494,
+          "24": -0.3458011088659115,
+          "25": -0.02303456093348091,
+          "48": -0.24405011835322163,
+          "168": 0.0076098964345543444
+        },
+        "significant_acf_lags_up_to_48": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          31,
+          33,
+          44,
+          45,
+          48
+        ],
+        "significant_pacf_lags_up_to_48": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          47,
+          48
+        ],
+        "train_start": "2012-01-01 00:00:00",
+        "train_end": "2014-06-30 23:00:00"
+      },
+      "period_justification": {
+        "hw_s": 24,
+        "sparsetsf_period_len": 24,
+        "train_lag24_acf": 0.986987521141325,
+        "train_lag168_acf": 0.9605384487163833,
+        "rationale": "Train-only raw ACF peaks sharply at lag 24 (0.9870) with strong harmonics at 48 (0.9778) and 168 (0.9605), confirming period=24h for Holt-Winters, SARIMA, and SparseTSF."
+      }
+    },
+    "stationarity_adf_lecture07": {
+      "full_series": {
+        "raw": {
+          "adf_stat": -4.080708118177876,
+          "p_value": 0.0010421343384504145,
+          "usedlag": 49,
+          "nobs": 26254,
+          "critical_values": {
+            "1%": -3.430599102593299,
+            "5%": -2.8616500960359854,
+            "10%": -2.5668286008605627
+          },
+          "is_stationary_5pct": true,
+          "series_var": 6345.420459409492
+        },
+        "seasonal_diff_24": {
+          "adf_stat": -23.029938174706803,
+          "p_value": 0.0,
+          "usedlag": 49,
+          "nobs": 26230,
+          "critical_values": {
+            "1%": -3.43059933054021,
+            "5%": -2.861650196777599,
+            "10%": -2.566828654483077
+          },
+          "is_stationary_5pct": true,
+          "series_var": 152.0008625201519
+        },
+        "regular_diff_1": {
+          "adf_stat": -29.434286653894763,
+          "p_value": 0.0,
+          "usedlag": 49,
+          "nobs": 26253,
+          "critical_values": {
+            "1%": -3.4305991120827652,
+            "5%": -2.861650100229875,
+            "10%": -2.5668286030928766
+          },
+          "is_stationary_5pct": true,
+          "series_var": 547.3286713481535
+        },
+        "seasonal_then_regular_diff": {
+          "adf_stat": -38.699022465707756,
+          "p_value": 0.0,
+          "usedlag": 49,
+          "nobs": 26229,
+          "critical_values": {
+            "1%": -3.4305993400470514,
+            "5%": -2.8616502009791676,
+            "10%": -2.5668286567194785
+          },
+          "is_stationary_5pct": true,
+          "series_var": 38.929388069887246
+        },
+        "raw_trend_ct": {
+          "adf_stat": -4.115491984079694,
+          "p_value": 0.005984712967940027,
+          "usedlag": 49,
+          "nobs": 26254,
+          "critical_values": {
+            "1%": -3.9591148687057616,
+            "5%": -3.410657240962975,
+            "10%": -3.1271484897361734
+          },
+          "is_stationary_5pct": true,
+          "series_var": 6345.420459409492
+        }
+      },
+      "train_only": {
+        "raw": {
+          "adf_stat": -2.9395401479186383,
+          "p_value": 0.04093944835040576,
+          "usedlag": 47,
+          "nobs": 21840,
+          "critical_values": {
+            "1%": -3.4306494536976313,
+            "5%": -2.861672348624012,
+            "10%": -2.566840445449506
+          },
+          "is_stationary_5pct": true,
+          "series_var": 6119.97430752062
+        },
+        "seasonal_diff_24": {
+          "adf_stat": -27.160260302682154,
+          "p_value": 0.0,
+          "usedlag": 47,
+          "nobs": 21816,
+          "critical_values": {
+            "1%": -3.430649783168416,
+            "5%": -2.8616724942318426,
+            "10%": -2.5668405229537363
+          },
+          "is_stationary_5pct": true,
+          "series_var": 146.4757044982816
+        },
+        "regular_diff_1": {
+          "adf_stat": -26.727747440522972,
+          "p_value": 0.0,
+          "usedlag": 47,
+          "nobs": 21839,
+          "critical_values": {
+            "1%": -3.430649467411121,
+            "5%": -2.8616723546846146,
+            "10%": -2.566840448675448
+          },
+          "is_stationary_5pct": true,
+          "series_var": 520.9651855684605
+        },
+        "seasonal_then_regular_diff": {
+          "adf_stat": -35.489481829959296,
+          "p_value": 0.0,
+          "usedlag": 47,
+          "nobs": 21815,
+          "critical_values": {
+            "1%": -3.4306497969120997,
+            "5%": -2.861672500305789,
+            "10%": -2.5668405261867804
+          },
+          "is_stationary_5pct": true,
+          "series_var": 38.410082123712094
+        },
+        "raw_trend_ct": {
+          "adf_stat": -2.998213915971087,
+          "p_value": 0.13258101687517665,
+          "usedlag": 47,
+          "nobs": 21840,
+          "critical_values": {
+            "1%": -3.9591845788429305,
+            "5%": -3.410691044589349,
+            "10%": -3.1271683965092967
+          },
+          "is_stationary_5pct": false,
+          "series_var": 6119.97430752062
+        },
+        "train_start": "2012-01-01 00:00:00",
+        "train_end": "2014-06-30 23:00:00"
+      },
+      "recommended_sarima_diff": {
+        "D": 1,
+        "d": 1,
+        "s": 24,
+        "derived_from": "train_only",
+        "rationale": "On UCI #321 train_only, raw ACF(24)=0.9870 (with persistent 24h harmonics >0.70 at lags 48/168) requires seasonal differencing D=1 (s=24) first. After D=1 alone, non-seasonal ACF(1)=0.8688 decays slowly across lags 1..12; applying d=1 reduces variance from 146.48 to 38.41 (3.8x reduction), drops ACF(1) to -0.1589, leaves a clean seasonal MA(1) spike at ACF(24)=-0.3755, and yields ADF=-35.49 (p=0.00e+00)."
+      }
+    },
+    "regime_and_window_inputs": {
+      "yearly_stats": {
+        "2012": {
+          "hours": 8784,
+          "mean": 210.99090990810285,
+          "std": 82.46802404688135,
+          "min": 91.50039740924217,
+          "max": 445.66966141747815,
+          "dst_adjusted_hours": 4
+        },
+        "2013": {
+          "hours": 8760,
+          "mean": 200.23558436799541,
+          "std": 78.76572373790887,
+          "min": 85.57865756629471,
+          "max": 414.1829306223313,
+          "dst_adjusted_hours": 4
+        },
+        "2014": {
+          "hours": 8760,
+          "mean": 197.8805695327223,
+          "std": 77.0296178302508,
+          "min": 75.23208943888878,
+          "max": 399.7016123005751,
+          "dst_adjusted_hours": 4
+        }
+      },
+      "detected_regime_shifts": [
+        "Uniform 311 continuously active clients across 2012-01-01..2014-12-31 (26,304h) after M1 excluded 2011 pre-onboarding and 9 zero-streak meters.",
+        "Mild gradual mean drift from 210.99 MWh (2012) to 200.24 MWh (2013) and 197.88 MWh (2014), with strong multiplicative diurnal/seasonal amplitude scaling (r = +0.9772)."
+      ],
+      "seq_len_required": 720,
+      "horizons": [
+        24,
+        168
+      ]
+    }
+  },
+  "pgcb1175": {
+    "overview": {
+      "n_hours": 89101,
+      "start": "2015-04-19 00:00:00",
+      "end": "2025-06-17 12:00:00",
+      "duration_days": 3712.54,
+      "complete_years": 9,
+      "complete_months": 121,
+      "unit": "MW",
+      "mean": 8749.2350784059,
+      "std": 2609.4895380156267,
+      "min": 1759.0,
+      "median": 8352.0,
+      "max": 17200.0,
+      "iqr": 3823.0,
+      "cv": 0.2982534489736299
+    },
+    "decomposition_lecture04": {
+      "period": 24,
+      "full_series": {
+        "additive": {
+          "resid_var": 317336.23759515054,
+          "resid_std": 563.3260491004748,
+          "seasonal_amp": 2572.3982451055554,
+          "resid_var_ratio": 0.04660242844664325
+        },
+        "multiplicative": {
+          "resid_var": 0.00519335622129556,
+          "resid_std": 0.07206494446883005,
+          "seasonal_amp_ratio": 0.31505856866195725,
+          "log_resid_var": 0.005354636257039581,
+          "reconstructed_orig_resid_var": 360331.2835047854,
+          "reconstructed_orig_resid_var_ratio": 0.05291646798321876
+        },
+        "amplitude_vs_level_corr": 0.20288107873358116
+      },
+      "train_only": {
+        "additive": {
+          "resid_var": 365955.2751789962,
+          "resid_std": 604.9423734365085,
+          "seasonal_amp": 2610.758419894163,
+          "resid_var_ratio": 0.06509939666010874
+        },
+        "multiplicative": {
+          "resid_var": 0.003770146448720003,
+          "resid_std": 0.061401518293280034,
+          "seasonal_amp_ratio": 0.24674462722054658,
+          "log_resid_var": 0.003907812501079549,
+          "reconstructed_orig_resid_var": 414232.21865059197,
+          "reconstructed_orig_resid_var_ratio": 0.07368733104924373
+        },
+        "amplitude_vs_level_corr": -0.31536397754477563,
+        "train_start": "2023-01-01 00:00:00",
+        "train_end": "2024-12-31 23:00:00",
+        "n_obs": 17544
+      },
+      "recommended_hw_seasonal": "additive",
+      "rationale": "Derived strictly from train_only (2023-01-01 00:00:00..2024-12-31 23:00:00): rolling 24h seasonal amplitude does NOT scale positively with trend level (r = -0.3154), and additive decomposition achieves lower original-unit residual variance (365,955.28 vs. 414,232.22) on UCI #1175 (PGCB)."
+    },
+    "acf_pacf": {
+      "full_series": {
+        "n_obs": 89101,
+        "max_lag": 168,
+        "ci_95_bound": 0.006566210212377084,
+        "ci_95_bound_d1_d1": 0.0065671315814271325,
+        "raw_acf_key_lags": {
+          "1": 0.9850186739229867,
+          "2": 0.9582685077810398,
+          "3": 0.9287128402238108,
+          "12": 0.78377528980069,
+          "24": 0.9490231659150007,
+          "48": 0.9221575303421234,
+          "72": 0.9046525565216655,
+          "168": 0.8811542593604212
+        },
+        "raw_pacf_key_lags": {
+          "1": 0.9850186739229865,
+          "2": -0.4032952682791637,
+          "3": 0.05535602540554746,
+          "24": -0.16381137372072346,
+          "25": -0.7167052315042968,
+          "48": -0.009966615467025309,
+          "168": -0.022507814531455603
+        },
+        "diff_seasonal24_acf_key_lags": {
+          "1": 0.950247910310208,
+          "2": 0.8954530788273525,
+          "3": 0.8345745808169899,
+          "12": 0.3281791519397144,
+          "24": -0.23955754881553765,
+          "48": -0.09352995735633525,
+          "72": -0.03931987808621615,
+          "168": 0.23966320910809125
+        },
+        "diff_seasonal24_pacf_key_lags": {
+          "1": 0.9502479103102078,
+          "2": -0.07748218858520543,
+          "3": -0.08948317556016773,
+          "24": -0.044160563412081244,
+          "25": 0.43460876764149503,
+          "48": -0.01639718519480387,
+          "168": -0.019310785600816144
+        },
+        "diff_seasonal_then_regular_acf_key_lags": {
+          "1": 0.05055157443801989,
+          "2": 0.061160892859956066,
+          "3": 0.022525513239636644,
+          "12": -0.009615964047674725,
+          "24": -0.4676548296932033,
+          "48": -0.012225798889000664,
+          "72": -0.008837613438086117,
+          "168": 0.1129889555922308
+        },
+        "diff_seasonal_then_regular_pacf_key_lags": {
+          "1": 0.05055157443801988,
+          "2": 0.05875557881182529,
+          "3": 0.01674566092254633,
+          "24": -0.46614038135191244,
+          "25": 0.04072107443414216,
+          "48": -0.2956016394332371,
+          "168": -0.05619098649873032
+        },
+        "significant_acf_lags_up_to_48": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          34,
+          35,
+          37,
+          38,
+          40,
+          41,
+          47,
+          48
+        ],
+        "significant_pacf_lags_up_to_48": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          17,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          39,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      "train_only": {
+        "n_obs": 17544,
+        "max_lag": 168,
+        "ci_95_bound": 0.014797616302783837,
+        "ci_95_bound_d1_d1": 0.014808170801424464,
+        "raw_acf_key_lags": {
+          "1": 0.9801772229072154,
+          "2": 0.9453708159598015,
+          "3": 0.9067684371504484,
+          "12": 0.7062273635164222,
+          "24": 0.906509303653893,
+          "48": 0.8442764930187001,
+          "72": 0.7949072018624067,
+          "168": 0.7146487475265152
+        },
+        "raw_pacf_key_lags": {
+          "1": 0.9801772229072154,
+          "2": -0.39173373904925834,
+          "3": 0.03350622552205499,
+          "24": -0.1891502154072108,
+          "25": -0.7024388946729694,
+          "48": -0.023365801351441444,
+          "168": -0.02199306322260664
+        },
+        "diff_seasonal24_acf_key_lags": {
+          "1": 0.9595354189544048,
+          "2": 0.9111979349056519,
+          "3": 0.8573154582741602,
+          "12": 0.3870157644391699,
+          "24": -0.1712096004071112,
+          "48": -0.07008295180888995,
+          "72": -0.06659765535181653,
+          "168": 0.2305871849697037
+        },
+        "diff_seasonal24_pacf_key_lags": {
+          "1": 0.959535418954405,
+          "2": -0.1199403689726794,
+          "3": -0.0868991827778411,
+          "24": -0.02123837573152277,
+          "25": 0.4292736809575206,
+          "48": -0.012291754321311667,
+          "168": -0.008110146318267567
+        },
+        "diff_seasonal_then_regular_acf_key_lags": {
+          "1": 0.0972982530789829,
+          "2": 0.06849264013151932,
+          "3": 0.015124491242922677,
+          "12": -0.005963988974882743,
+          "24": -0.4605734354756492,
+          "48": -0.020985369623027,
+          "72": 0.0023759336177536206,
+          "168": 0.1433120403499302
+        },
+        "diff_seasonal_then_regular_pacf_key_lags": {
+          "1": 0.09729825307898295,
+          "2": 0.05958982396640818,
+          "3": 0.003099657410572052,
+          "24": -0.4569042569807034,
+          "25": 0.05510318168255616,
+          "48": -0.29424901153849237,
+          "168": -0.040700657794393164
+        },
+        "significant_acf_lags_up_to_48": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          13,
+          16,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35,
+          37,
+          40,
+          48
+        ],
+        "significant_pacf_lags_up_to_48": [
+          1,
+          2,
+          4,
+          10,
+          16,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          46,
+          48
+        ],
+        "train_start": "2023-01-01 00:00:00",
+        "train_end": "2024-12-31 23:00:00"
+      },
+      "period_justification": {
+        "hw_s": 24,
+        "sparsetsf_period_len": 24,
+        "train_lag24_acf": 0.906509303653893,
+        "train_lag168_acf": 0.7146487475265152,
+        "rationale": "Train-only raw ACF exhibits dominant daily periodicity at lag 24 (0.9065) and harmonics at 48 (0.8443) and 168 (0.7146), confirming period=24h for Holt-Winters, SARIMA, and SparseTSF."
+      }
+    },
+    "stationarity_adf_lecture07": {
+      "full_series": {
+        "raw": {
+          "adf_stat": -6.108022054239809,
+          "p_value": 9.480577145821935e-08,
+          "usedlag": 66,
+          "nobs": 89034,
+          "critical_values": {
+            "1%": -3.4304234493400805,
+            "5%": -2.861572463413527,
+            "10%": -2.5667872791467277
+          },
+          "is_stationary_5pct": true,
+          "series_var": 6809435.64901301
+        },
+        "seasonal_diff_24": {
+          "adf_stat": -42.68431062857033,
+          "p_value": 0.0,
+          "usedlag": 66,
+          "nobs": 89010,
+          "critical_values": {
+            "1%": -3.43042346914499,
+            "5%": -2.8615724721668663,
+            "10%": -2.5667872838058448
+          },
+          "is_stationary_5pct": true,
+          "series_var": 683748.1734212999
+        },
+        "regular_diff_1": {
+          "adf_stat": -51.260555108242954,
+          "p_value": 0.0,
+          "usedlag": 66,
+          "nobs": 89033,
+          "critical_values": {
+            "1%": -3.4304234501650717,
+            "5%": -2.8615724637781548,
+            "10%": -2.5667872793408075
+          },
+          "is_stationary_5pct": true,
+          "series_var": 203641.56651049195
+        },
+        "seasonal_then_regular_diff": {
+          "adf_stat": -57.878083111323356,
+          "p_value": 0.0,
+          "usedlag": 63,
+          "nobs": 89012,
+          "critical_values": {
+            "1%": -3.430423467494173,
+            "5%": -2.861572471437241,
+            "10%": -2.566787283417489
+          },
+          "is_stationary_5pct": true,
+          "series_var": 68015.04208048126
+        },
+        "raw_trend_ct": {
+          "adf_stat": -9.745402895722055,
+          "p_value": 8.096429121502849e-15,
+          "usedlag": 66,
+          "nobs": 89034,
+          "critical_values": {
+            "1%": -3.958871684966537,
+            "5%": -3.410539312638936,
+            "10%": -3.1270790410864064
+          },
+          "is_stationary_5pct": true,
+          "series_var": 6809435.64901301
+        }
+      },
+      "train_only": {
+        "raw": {
+          "adf_stat": -4.321061884919082,
+          "p_value": 0.0004083501911130699,
+          "usedlag": 44,
+          "nobs": 17499,
+          "critical_values": {
+            "1%": -3.430723750472268,
+            "5%": -2.8617051832726124,
+            "10%": -2.5668579227683557
+          },
+          "is_stationary_5pct": true,
+          "series_var": 5621484.8977739345
+        },
+        "seasonal_diff_24": {
+          "adf_stat": -21.682132257216956,
+          "p_value": 0.0,
+          "usedlag": 44,
+          "nobs": 17475,
+          "critical_values": {
+            "1%": -3.4307242638530675,
+            "5%": -2.861705410152796,
+            "10%": -2.5668580435332715
+          },
+          "is_stationary_5pct": true,
+          "series_var": 1026628.0363867576
+        },
+        "regular_diff_1": {
+          "adf_stat": -29.530397036733643,
+          "p_value": 0.0,
+          "usedlag": 44,
+          "nobs": 17498,
+          "critical_values": {
+            "1%": -3.430723771835013,
+            "5%": -2.8617051927135266,
+            "10%": -2.5668579277936123
+          },
+          "is_stationary_5pct": true,
+          "series_var": 221469.8656152355
+        },
+        "seasonal_then_regular_diff": {
+          "adf_stat": -35.845364411739304,
+          "p_value": 0.0,
+          "usedlag": 31,
+          "nobs": 17487,
+          "critical_values": {
+            "1%": -3.4307240069864946,
+            "5%": -2.8617052966348524,
+            "10%": -2.5668579831093736
+          },
+          "is_stationary_5pct": true,
+          "series_var": 83087.89090798168
+        },
+        "raw_trend_ct": {
+          "adf_stat": -4.288585070766804,
+          "p_value": 0.003277229836029162,
+          "usedlag": 44,
+          "nobs": 17499,
+          "critical_values": {
+            "1%": -3.9592874424246003,
+            "5%": -3.4107409238539654,
+            "10%": -3.1271977698366547
+          },
+          "is_stationary_5pct": true,
+          "series_var": 5621484.8977739345
+        },
+        "train_start": "2023-01-01 00:00:00",
+        "train_end": "2024-12-31 23:00:00"
+      },
+      "recommended_sarima_diff": {
+        "D": 1,
+        "d": 1,
+        "s": 24,
+        "derived_from": "train_only",
+        "rationale": "On UCI #1175 (PGCB) train_only, raw ACF(24)=0.9065 (with persistent 24h harmonics >0.70 at lags 48/168) requires seasonal differencing D=1 (s=24) first. After D=1 alone, non-seasonal ACF(1)=0.9595 decays slowly across lags 1..12; applying d=1 reduces variance from 1,026,628.04 to 83,087.89 (12.4x reduction), drops ACF(1) to +0.0973, leaves a clean seasonal MA(1) spike at ACF(24)=-0.4606, and yields ADF=-35.85 (p=0.00e+00)."
+      }
+    },
+    "regime_and_window_inputs": {
+      "yearly_stats": {
+        "2015": {
+          "hours": 6168,
+          "mean": 5877.937305268954,
+          "std": 1069.835188677126,
+          "min": 3153.0,
+          "max": 8177.0,
+          "loadshedding_hours": 22,
+          "loadshedding_mean": 1.2123865110246432,
+          "interpolated_hours": 106,
+          "outlier_corrected_hours": 0
+        },
+        "2016": {
+          "hours": 8784,
+          "mean": 6436.481003367392,
+          "std": 1206.2372586931529,
+          "min": 1759.0,
+          "max": 9036.0,
+          "loadshedding_hours": 35,
+          "loadshedding_mean": 0.8320810564663024,
+          "interpolated_hours": 31,
+          "outlier_corrected_hours": 4
+        },
+        "2017": {
+          "hours": 8760,
+          "mean": 6841.685530421573,
+          "std": 1288.4888295945598,
+          "min": 3198.0,
+          "max": 9495.0,
+          "loadshedding_hours": 4,
+          "loadshedding_mean": 0.023059360730593607,
+          "interpolated_hours": 676,
+          "outlier_corrected_hours": 3
+        },
+        "2018": {
+          "hours": 8760,
+          "mean": 7602.58443980046,
+          "std": 1609.432733411379,
+          "min": 1774.0,
+          "max": 11571.0,
+          "loadshedding_hours": 11,
+          "loadshedding_mean": 0.37751141552511414,
+          "interpolated_hours": 72,
+          "outlier_corrected_hours": 4
+        },
+        "2019": {
+          "hours": 8760,
+          "mean": 8326.66019970558,
+          "std": 1896.6865721285305,
+          "min": 3497.0,
+          "max": 12893.0,
+          "loadshedding_hours": 12,
+          "loadshedding_mean": 0.2908675799086758,
+          "interpolated_hours": 89,
+          "outlier_corrected_hours": 1
+        },
+        "2020": {
+          "hours": 8784,
+          "mean": 8374.157502276867,
+          "std": 1806.9503840941202,
+          "min": 2679.0,
+          "max": 12892.0,
+          "loadshedding_hours": 4,
+          "loadshedding_mean": 0.4918032786885246,
+          "interpolated_hours": 16,
+          "outlier_corrected_hours": 3
+        },
+        "2021": {
+          "hours": 8760,
+          "mean": 9387.663242009132,
+          "std": 1918.050064075618,
+          "min": 4191.0,
+          "max": 13792.0,
+          "loadshedding_hours": 3,
+          "loadshedding_mean": 0.06883561643835616,
+          "interpolated_hours": 12,
+          "outlier_corrected_hours": 0
+        },
+        "2022": {
+          "hours": 8760,
+          "mean": 10238.477625570777,
+          "std": 2185.2282118929106,
+          "min": 2828.0,
+          "max": 14782.0,
+          "loadshedding_hours": 2281,
+          "loadshedding_mean": 213.96050228310503,
+          "interpolated_hours": 15,
+          "outlier_corrected_hours": 6
+        },
+        "2023": {
+          "hours": 8760,
+          "mean": 10859.163470319634,
+          "std": 2266.312276625073,
+          "min": 4789.0,
+          "max": 16221.0,
+          "loadshedding_hours": 4988,
+          "loadshedding_mean": 313.8541095890411,
+          "interpolated_hours": 23,
+          "outlier_corrected_hours": 23
+        },
+        "2024": {
+          "hours": 8784,
+          "mean": 11398.792748178506,
+          "std": 2441.4534816561586,
+          "min": 3651.0,
+          "max": 17200.0,
+          "loadshedding_hours": 5025,
+          "loadshedding_mean": 251.16803278688525,
+          "interpolated_hours": 11,
+          "outlier_corrected_hours": 13
+        },
+        "2025": {
+          "hours": 4021,
+          "mean": 11579.761004725193,
+          "std": 2126.0061667598425,
+          "min": 6330.0,
+          "max": 17000.0,
+          "loadshedding_hours": 1768,
+          "loadshedding_mean": 41.309002735637904,
+          "interpolated_hours": 4,
+          "outlier_corrected_hours": 0
+        }
+      },
+      "detected_regime_shifts": [
+        "Secular 2x national demand growth from 5,878 MW (2015) to 11,399 MW (2024) and 11,580 MW (2025 H1).",
+        "2017-01-18..2017-02-08 contains a 517h consecutive missing gap (676 imputed hours total in 2017).",
+        "Structural load-shedding regime shift starting mid-2022: <0.40% hours/yr in 2015-2021 vs. 26.0% (2022), 56.9% (2023), 57.2% (2024), and 44.0% (2025 H1).",
+        "2025-06 ends mid-month at 2025-06-17 12:00:00 (397h), making 2025-05-31 23:00:00 the last complete calendar month."
+      ],
+      "seq_len_required": 720,
+      "horizons": [
+        24,
+        168
+      ]
+    }
+  },
+  "recommended_windows": {
+    "uci321": {
+      "analysis_start": "2012-01-01 00:00:00",
+      "analysis_end": "2014-12-31 23:00:00",
+      "total_hours": 26304,
+      "train_start": "2012-01-01 00:00:00",
+      "train_end": "2014-06-30 23:00:00",
+      "train_hours": 21888,
+      "val_start": "2014-07-01 00:00:00",
+      "val_end": "2014-09-30 23:00:00",
+      "val_hours": 2208,
+      "test_start": "2014-10-01 00:00:00",
+      "test_end": "2014-12-31 23:00:00",
+      "test_hours": 2208,
+      "imputed_hours_in_split": {
+        "train": 0,
+        "val": 0,
+        "test": 0
+      },
+      "dst_adjusted_hours_in_split": {
+        "train": 10,
+        "val": 0,
+        "test": 2
+      },
+      "lookback_note": "SparseTSF seq_len=720 lookback for the first Test step (2014-10-01 00:00) is drawn chronologically from the final 720 hours of Val (2014-09-01 00:00..2014-09-30 23:00).",
+      "rationale": "Uses 100% of the uniform 311-client 2012-2014 window (26,304h) aligned on exact calendar quarters/months: Train = 2012-01..2014-06 (21,888h = 30 months / 2.5 full annual cycles, >= 8,760h; SARIMAX(s=24, low_memory=True) tractable in ~76s and ~276 MB RAM), Val = Q3 2014 (2,208h >= 888h for SparseTSF early stopping & seq_len=720 lookback), Test = Q4 2014 (2,208h = 92 days >= 720h, supporting 92 non-overlapping H=24 windows and 13 weekly / 2,041 rolling H=168 windows). Zero overlap and zero missing-hour imputations."
+    },
+    "pgcb1175": {
+      "analysis_start": "2023-01-01 00:00:00",
+      "analysis_end": "2025-05-31 23:00:00",
+      "total_hours": 21168,
+      "train_start": "2023-01-01 00:00:00",
+      "train_end": "2024-12-31 23:00:00",
+      "train_hours": 17544,
+      "val_start": "2025-01-01 00:00:00",
+      "val_end": "2025-03-31 23:00:00",
+      "val_hours": 2160,
+      "test_start": "2025-04-01 00:00:00",
+      "test_end": "2025-05-31 23:00:00",
+      "test_hours": 1464,
+      "imputed_hours_in_split": {
+        "train": 34,
+        "val": 4,
+        "test": 0
+      },
+      "outlier_corrected_hours_in_split": {
+        "train": 36,
+        "val": 0,
+        "test": 0
+      },
+      "lookback_note": "SparseTSF seq_len=720 lookback for the first Test step (2025-04-01 00:00) is drawn chronologically from the final 720 hours of Val (2025-03-02 00:00..2025-03-31 23:00).",
+      "rationale": "Focuses cleanly on Bangladesh's post-2022 high-demand & chronic load-shedding regime (2023-01..2025-05, 21,168h = 29 complete months), excluding both the pre-2022 lower-demand era (mean 5,878-9,388 MW, <0.4% load-shedding hrs), the 2017 517h imputed gap (676 imputed hours in 2017), and the partial June 2025 tail (2025-06-01..17). Train = 2023-01..2024-12 (17,544h = 2 exact full calendar years >= 8,760h; 56.9%-57.2% load-shedding hours; only 34 single/short imputed hours [0.19%]; SARIMAX(s=24, low_memory=True) tractable in ~67s and ~256 MB RAM). Val = Q1 2025 (2,160h >= 888h, only 4 imputed hours, 0 outlier edits). Test = Apr-May 2025 (1,464h = 61 days >= 720h, 0 imputed hours and 0 outlier-corrected hours \u2014 100% pure observed demand supporting rolling H=24 and H=168 evaluation)."
+    }
+  }
+}
