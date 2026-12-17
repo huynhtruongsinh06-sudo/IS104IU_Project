@@ -24,6 +24,7 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import random
@@ -442,8 +443,8 @@ def plot_timeseries_overview(
     ax.axvspan(te_s, te_e, color="#fadbd8", alpha=0.45, label="Test (2014-10..2014-12, 2,208h)")
     ax.axvline(va_s, color=COLOR_SECONDARY, linestyle="--", linewidth=1.4)
     ax.axvline(te_s, color=COLOR_RED, linestyle="--", linewidth=1.4)
-    ax.text(va_s, 430, " Train | Val", color=COLOR_SECONDARY, fontweight="bold", fontsize=8.5, va="top")
-    ax.text(te_s, 430, " Val | Test", color=COLOR_RED, fontweight="bold", fontsize=8.5, va="top")
+    ax.text(va_s, 452, " Train | Val", color=COLOR_SECONDARY, fontweight="bold", fontsize=8.5, va="top", ha="left")
+    ax.text(te_s, 452, " Val | Test", color=COLOR_RED, fontweight="bold", fontsize=8.5, va="top", ha="left")
 
     ax.set_title(
         "UCI #321 (Portugal, 311 Continuous Clients): Hourly Electricity Load (2012-01-01 to 2014-12-31, N = 26,304h)",
@@ -452,10 +453,10 @@ def plot_timeseries_overview(
     ax.set_ylabel("Electricity Load (MWh)")
     ax.set_xlabel("Timestamp (Hourly)")
     ax.set_xlim(s_u.index.min(), s_u.index.max())
-    ax.set_ylim(50, 465)
+    ax.set_ylim(50, 525)
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
-    ax.legend(loc="upper right", ncol=3, framealpha=0.92)
+    ax.legend(loc="upper left", ncol=3, framealpha=0.92, fontsize=8.2)
 
     # Panel B: PGCB #1175
     ax = axes[1]
@@ -498,9 +499,29 @@ def plot_timeseries_overview(
     ax.axvline(pva_s, color=COLOR_SECONDARY, linestyle="--", linewidth=1.4)
     ax.axvline(pte_s, color=COLOR_RED, linestyle="--", linewidth=1.4)
     ax.axvline(pte_e, color="#2c3e50", linestyle=":", linewidth=1.2)
-    ax.text(ptr_s, 17300, " Analysis Start\n (2023-01)", color=COLOR_ACCENT, fontweight="bold", fontsize=8, va="top")
-    ax.text(pva_s, 17300, " Val", color=COLOR_SECONDARY, fontweight="bold", fontsize=8, va="top", ha="right")
-    ax.text(pte_s, 17300, " Test", color=COLOR_RED, fontweight="bold", fontsize=8, va="top", ha="left")
+    ax.text(ptr_s, 19200, " Analysis Start\n (2023-01)", color=COLOR_ACCENT, fontweight="bold", fontsize=8, va="top", ha="left")
+    ax.annotate(
+        "Val (Q1 '25)",
+        xy=(pva_s + (pva_e - pva_s) / 2, 17900),
+        xytext=(pd.Timestamp("2024-09-15"), 18900),
+        ha="right",
+        va="center",
+        fontsize=8,
+        fontweight="bold",
+        color=COLOR_SECONDARY,
+        arrowprops=dict(arrowstyle="->", color=COLOR_SECONDARY, lw=1.0),
+    )
+    ax.annotate(
+        "Test (Apr–May '25)",
+        xy=(pte_s + (pte_e - pte_s) / 2, 16600),
+        xytext=(pd.Timestamp("2024-09-15"), 16900),
+        ha="right",
+        va="center",
+        fontsize=8,
+        fontweight="bold",
+        color=COLOR_RED,
+        arrowprops=dict(arrowstyle="->", color=COLOR_RED, lw=1.0),
+    )
 
     ax.set_title(
         "UCI #1175 (PGCB Bangladesh): Hourly Power Demand & Load Shedding (2015-04-19 to 2025-06-17, N = 89,101h)",
@@ -509,7 +530,7 @@ def plot_timeseries_overview(
     ax.set_ylabel("Power Demand / Shedding (MW)")
     ax.set_xlabel("Timestamp (Hourly)")
     ax.set_xlim(s_p.index.min(), s_p.index.max())
-    ax.set_ylim(0, 18200)
+    ax.set_ylim(0, 20000)
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.legend(loc="upper left", ncol=3, framealpha=0.92, fontsize=8.0)
@@ -648,6 +669,7 @@ def plot_decomposition_figure(
 
     zs, ze = pd.Timestamp(zoom_start), pd.Timestamp(zoom_end)
     fig = plt.figure(figsize=(14.0, 9.6), constrained_layout=True)
+    fig.set_constrained_layout_pads(w_pad=0.10, h_pad=0.06, wspace=0.04)
     gs = fig.add_gridspec(4, 3, width_ratios=[1.15, 1.15, 1.05], height_ratios=[1, 1, 1, 1])
 
     # Left column: Additive (zoomed)
@@ -663,7 +685,7 @@ def plot_decomposition_figure(
         if i == 3:
             ax.axhline(0, color="black", linewidth=0.8, linestyle="--")
         if i == 0:
-            ax.set_title(f"Additive Decomposition (Zoom: {zoom_start[:10]}..{zoom_end[:10]})", loc="left")
+            ax.set_title(f"Additive ({zoom_start[:10]}..{zoom_end[8:10]})", loc="left", fontsize=10.0)
         else:
             ax.set_title(ttl, loc="left", fontsize=9.5)
         ax.set_ylabel(ylab, fontsize=8.5)
@@ -685,7 +707,7 @@ def plot_decomposition_figure(
         if i == 2 or i == 3:
             ax.axhline(1.0, color="black", linewidth=0.8, linestyle="--")
         if i == 0:
-            ax.set_title(f"Multiplicative Decomposition (Zoom: {zoom_start[:10]}..{zoom_end[:10]})", loc="left")
+            ax.set_title(f"Multiplicative ({zoom_start[:10]}..{zoom_end[8:10]})", loc="left", fontsize=10.0)
         else:
             ax.set_title(ttl, loc="left", fontsize=9.5)
         ax.set_ylabel(ylab, fontsize=8.5)
@@ -724,7 +746,7 @@ def plot_decomposition_figure(
         xs_line, slope * xs_line + intercept, color=COLOR_RED, linewidth=2.0,
         label=f"Train Fit (r = {dec_stats_train['amplitude_vs_level_corr']:+.3f})"
     )
-    ax_sc.set_title("Lecture 04 Check: 24h Amplitude vs. Trend Level", loc="left")
+    ax_sc.set_title("L04: 24h Amplitude vs. Trend Level", loc="left", fontsize=10.0)
     ax_sc.set_xlabel(f"24h Rolling Trend Level ({unit})")
     ax_sc.set_ylabel(f"24h Detrended Seasonal Amplitude ({unit})")
     ax_sc.legend(loc="best", fontsize=8.0, framealpha=0.9)
@@ -746,14 +768,17 @@ def plot_decomposition_figure(
         r_mul_orig_all.values, bins=60, density=True, alpha=0.45, color=COLOR_ACCENT,
         label=f"Multiplicative Orig Resid (var={mul_orig_var:,.1f}, {mul_ratio:.2f}%)"
     )
-    ax_res.axvline(0, color="black", linestyle="--", linewidth=0.9)
+    _, y_peak = ax_res.get_ylim()
+    ax_res.plot([0, 0], [0, y_peak * 1.03], color="black", linestyle="--", linewidth=0.9)
+    ax_res.set_ylim(0, y_peak * 1.36)
     ax_res.set_title(
         f"Train Residual Distribution (Rec. HW: {recommended_mode.upper()})",
         loc="left",
+        fontsize=10.0,
     )
     ax_res.set_xlabel(f"Reconstruction Residual ({unit})")
     ax_res.set_ylabel("Density")
-    ax_res.legend(loc="upper right", fontsize=8.0, framealpha=0.92)
+    ax_res.legend(loc="upper center", fontsize=7.8, framealpha=0.94)
 
     tr_s_str = series_train.index.min().strftime("%Y-%m-%d")
     tr_e_str = series_train.index.max().strftime("%Y-%m-%d")
@@ -794,23 +819,98 @@ def plot_acf_pacf_figure(
             ax.axhline(ci, color=COLOR_RED, linestyle="--", linewidth=1.0, label=f"95% CI (±{ci:.4f})")
             ax.axhline(-ci, color=COLOR_RED, linestyle="--", linewidth=1.0)
 
+            placed_boxes: list[tuple[float, float, float, float]] = []
             for hl in highlight_lags:
-                hv = vals[hl]
+                hv = float(vals[hl])
                 ax.scatter([hl], [hv], color=COLOR_SECONDARY, s=28, zorder=5)
-                offset_y = 0.06 if hv >= 0 else -0.10
+
+                # Evaluate candidate text box positions (x0, x1, y0, y1, tx, ty, ha, va)
+                # Label width ~18 lag units, height ~0.13 data units
+                w_lag, h_val = 19.0, 0.14
+                if hl == 168:
+                    if hv >= 0:
+                        cand_specs = [
+                            (168.0, np.clip(hv + 0.07, 0.04, 1.06), "right", "bottom"),
+                            (164.0, np.clip(hv + 0.16, 0.04, 1.06), "right", "bottom"),
+                        ]
+                    else:
+                        cand_specs = [
+                            (168.0, np.clip(hv - 0.08, -1.00, -0.04), "right", "top"),
+                            (164.0, np.clip(hv - 0.16, -1.00, -0.04), "right", "top"),
+                        ]
+                else:
+                    cand_specs = [
+                        (hl, np.clip(hv + (0.07 if hv >= 0 else -0.08), -1.00, 1.06), "center", "bottom" if hv >= 0 else "top"),
+                        (max(hl - 10.0, 4.0), np.clip(hv + (0.07 if hv >= 0 else -0.10), -1.00, 1.06), "left", "bottom" if hv >= 0 else "top"),
+                        (hl + 5.0, np.clip(hv + 0.14, -1.00, 1.06), "left", "bottom"),
+                        (hl + 6.0, np.clip(hv - 0.14, -1.00, 0.95), "left", "top"),
+                        (max(hl - 6.0, 4.0), np.clip(hv + 0.24, -1.00, 1.06), "right", "bottom"),
+                    ]
+
+                best_spec = cand_specs[0]
+                best_score = float("inf")
+                for tx, ty, ha_s, va_s in cand_specs:
+                    if ha_s == "left":
+                        bx0, bx1 = tx, tx + w_lag
+                    elif ha_s == "right":
+                        bx0, bx1 = tx - w_lag, tx
+                    else:
+                        bx0, bx1 = tx - w_lag / 2.0, tx + w_lag / 2.0
+                    if va_s == "bottom":
+                        by0, by1 = ty, ty + h_val
+                    else:
+                        by0, by1 = ty - h_val, ty
+
+                    # Penalize out-of-bounds
+                    penalty = 0.0
+                    if bx0 < 2.0 or bx1 > MAX_LAG + 2.0 or by0 < -1.03 or by1 > 1.21:
+                        penalty += 50.0
+                    # Penalize overlap with bars inside [bx0, bx1]
+                    k_min = max(1, int(np.floor(bx0)))
+                    k_max = min(MAX_LAG, int(np.ceil(bx1)))
+                    for k in range(k_min, k_max + 1):
+                        kv = float(vals[k])
+                        bar_y0, bar_y1 = min(0.0, kv), max(0.0, kv)
+                        ov_y = max(0.0, min(by1, bar_y1) - max(by0, bar_y0))
+                        if ov_y > 0:
+                            penalty += 10.0 * ov_y + 1.0
+                    # Penalize overlap with CI / zero band
+                    if by0 <= ci + 0.015 and by1 >= -ci - 0.015:
+                        penalty += 3.0
+                    # Penalize overlap with already placed labels
+                    for px0, px1, py0, py1 in placed_boxes:
+                        if bx0 < px1 and bx1 > px0 and by0 < py1 and by1 > py0:
+                            penalty += 25.0
+                    # Mild distance tie-breaker
+                    penalty += 0.02 * abs(tx - hl) + 0.3 * abs(ty - hv)
+
+                    if penalty < best_score:
+                        best_score = penalty
+                        best_spec = (tx, ty, ha_s, va_s, bx0, bx1, by0, by1)
+
+                tx, ty, ha_s, va_s, bx0, bx1, by0, by1 = best_spec
+                placed_boxes.append((bx0, bx1, by0, by1))
+                use_arrow = abs(tx - hl) > 4.0 and abs(ty - hv) > 0.10
                 ax.annotate(
                     f"L{hl}: {hv:+.2f}",
                     xy=(hl, hv),
-                    xytext=(max(hl - 10, 4), np.clip(hv + offset_y, -0.92, 0.92)),
+                    xytext=(tx, ty),
+                    ha=ha_s,
+                    va=va_s,
                     fontsize=7.5,
                     fontweight="bold",
                     color=COLOR_SECONDARY,
+                    arrowprops=(
+                        dict(arrowstyle="-", color=COLOR_SECONDARY, lw=0.8, alpha=0.85)
+                        if use_arrow
+                        else None
+                    ),
                 )
 
             ax.set_title(f"{stage_title} — {kind} (Lag 1..168, L1={vals[1]:+.3f})", loc="left", fontsize=10)
             ax.set_ylabel(kind)
             ax.set_xlim(0, MAX_LAG + 3)
-            ax.set_ylim(-1.05, 1.08)
+            ax.set_ylim(-1.08, 1.24)
             ax.set_xticks([1, 24, 48, 72, 96, 120, 144, 168])
             if row == 2:
                 ax.set_xlabel("Lag (Hours)")
@@ -897,7 +997,23 @@ def plot_stationarity_differencing(
 # Main entry point
 # ---------------------------------------------------------------------------
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="IS104IU Milestone M2: EDA, Statistical Tests, and 300-DPI Figure Generation."
+    )
+    parser.add_argument(
+        "--plots-only",
+        action="store_true",
+        help=(
+            "Regenerate outputs/figures/eda_*.png using existing outputs/metrics/eda_summary.json "
+            "and processed parquets without modifying eda_summary.json."
+        ),
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
     random.seed(SEED)
     np.random.seed(SEED)
     configure_style()
@@ -916,6 +1032,87 @@ def main() -> None:
 
     validate_hourly_df(df_uci, "uci321_hourly", "total_load_mwh")
     validate_hourly_df(df_pgcb, "pgcb1175_hourly", "demand_mw")
+
+    fig_paths = [
+        FIGURES_DIR / "eda_timeseries_overview.png",
+        FIGURES_DIR / "eda_seasonal_profiles.png",
+        FIGURES_DIR / "eda_uci321_decomposition.png",
+        FIGURES_DIR / "eda_pgcb1175_decomposition.png",
+        FIGURES_DIR / "eda_uci321_acf_pacf.png",
+        FIGURES_DIR / "eda_pgcb1175_acf_pacf.png",
+        FIGURES_DIR / "eda_stationarity_differencing.png",
+    ]
+
+    if args.plots_only:
+        if not EDA_SUMMARY_PATH.exists():
+            raise FileNotFoundError(
+                f"Cannot run --plots-only without existing {EDA_SUMMARY_PATH}"
+            )
+        with EDA_SUMMARY_PATH.open("r", encoding="utf-8") as f:
+            eda_summary = json.load(f)
+
+        windows = eda_summary["recommended_windows"]
+        u_full = df_uci["total_load_mwh"]
+        u_train = df_uci.loc[windows["uci321"]["train_start"]:windows["uci321"]["train_end"], "total_load_mwh"]
+        p_full = df_pgcb["demand_mw"]
+        p_train = df_pgcb.loc[windows["pgcb1175"]["train_start"]:windows["pgcb1175"]["train_end"], "demand_mw"]
+
+        uci_dec_train = eda_summary["uci321"]["decomposition_lecture04"]["train_only"]
+        uci_hw_mode = eda_summary["uci321"]["decomposition_lecture04"]["recommended_hw_seasonal"]
+        pgcb_dec_train = eda_summary["pgcb1175"]["decomposition_lecture04"]["train_only"]
+        pgcb_hw_mode = eda_summary["pgcb1175"]["decomposition_lecture04"]["recommended_hw_seasonal"]
+
+        uci_acf_train = compute_acf_pacf_bundle(u_train, max_lag=MAX_LAG)
+        pgcb_acf_train = compute_acf_pacf_bundle(p_train, max_lag=MAX_LAG)
+
+        uci_adf_train = eda_summary["uci321"]["stationarity_adf_lecture07"]["train_only"]
+        pgcb_adf_train = eda_summary["pgcb1175"]["stationarity_adf_lecture07"]["train_only"]
+
+        plot_timeseries_overview(df_uci, df_pgcb, windows, fig_paths[0])
+        plot_seasonal_profiles(df_uci, df_pgcb, fig_paths[1])
+        plot_decomposition_figure(
+            series_full=u_full,
+            series_train=u_train,
+            dataset_label="UCI #321 (Portugal)",
+            unit="MWh",
+            zoom_start="2014-05-05 00:00:00",
+            zoom_end="2014-05-25 23:00:00",
+            dec_stats_train=uci_dec_train,
+            recommended_mode=uci_hw_mode,
+            out_path=fig_paths[2],
+        )
+        plot_decomposition_figure(
+            series_full=p_full,
+            series_train=p_train,
+            dataset_label="UCI #1175 (PGCB Bangladesh)",
+            unit="MW",
+            zoom_start="2024-05-06 00:00:00",
+            zoom_end="2024-05-26 23:00:00",
+            dec_stats_train=pgcb_dec_train,
+            recommended_mode=pgcb_hw_mode,
+            out_path=fig_paths[3],
+            era_split="2022-01-01 00:00:00",
+        )
+        plot_acf_pacf_figure(
+            uci_acf_train,
+            "UCI #321 (Portugal)",
+            windows["uci321"]["train_start"],
+            windows["uci321"]["train_end"],
+            fig_paths[4],
+        )
+        plot_acf_pacf_figure(
+            pgcb_acf_train,
+            "UCI #1175 (PGCB Bangladesh)",
+            windows["pgcb1175"]["train_start"],
+            windows["pgcb1175"]["train_end"],
+            fig_paths[5],
+        )
+        plot_stationarity_differencing(u_train, p_train, uci_adf_train, pgcb_adf_train, fig_paths[6])
+
+        print("M2 EDA plots regenerated successfully (--plots-only; eda_summary.json untouched).")
+        for p in fig_paths:
+            print(f"Saved figure : {p}")
+        return
 
     # 2. Define chronological common Train / Val / Test windows first (anti-leakage)
     windows = define_recommended_windows(df_uci, df_pgcb)
